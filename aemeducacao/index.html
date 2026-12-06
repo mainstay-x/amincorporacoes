@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>A&amp;M Educação | Área do Aluno</title>
+  <meta name="description" content="Área do aluno da A&amp;M Educação: acesse o Método TDOC, aulas, materiais e comunicados." />
+  <meta name="robots" content="noindex, nofollow" />
+  <meta name="theme-color" content="#131313" />
+  <link rel="canonical" href="https://amincorporacoes.mainstay-x.com.br/aemeducacao/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="pt_BR" />
+  <meta property="og:site_name" content="A&amp;M Educação" />
+  <meta property="og:title" content="A&amp;M Educação | Área do Aluno" />
+  <meta property="og:description" content="Acesse o Método TDOC, aulas, materiais e comunicados da A&amp;M Educação." />
+  <meta property="og:url" content="https://amincorporacoes.mainstay-x.com.br/aemeducacao/" />
+  <meta property="og:image" content="https://amincorporacoes.mainstay-x.com.br/assets/acompanhamento-casa.jpg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Lexend:wght@200;300;400;500;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+    <symbol id="mark" viewBox="0 0 116 100">
+      <path d="M4 96 L36 8 Q38 3 41 8 L58 40 L44 78 L36 60 L22 96 Z"/>
+      <path d="M112 96 L80 8 Q78 3 75 8 L58 40 L72 78 L80 60 L94 96 Z"/>
+      <path d="M58 58 L74 96 L42 96 Z" opacity=".75"/>
+    </symbol>
+  </defs></svg>
+
+  <div class="app-shell">
+    <aside class="sidebar is-hidden" aria-label="Navegação principal">
+      <a class="brand" href="../" target="_blank" rel="noopener" aria-label="A&amp;M Educação">
+        <svg><use href="#mark"/></svg>
+        <div><b>A&amp;M</b><small>EDUCAÇÃO</small></div>
+      </a>
+      <nav class="nav-stack">
+        <a href="#dashboard" data-nav="dashboard"><span>Meu Painel</span></a>
+        <a href="#notificacoes" data-nav="notificacoes"><span>Notificações</span><b class="nav-badge" id="notificationBadge" hidden>0</b></a>
+        <a href="#perfil" data-nav="perfil"><span>Perfil</span></a>
+      </nav>
+      <button class="ghost-button" type="button" id="logoutButton">Sair</button>
+    </aside>
+
+    <main class="main-stage" id="app" tabindex="-1"></main>
+  </div>
+
+  <template id="loginTemplate">
+    <section class="login-screen">
+      <div class="login-side">
+        <div class="brand brand-lg">
+          <svg><use href="#mark"/></svg>
+          <div><b>A&amp;M</b><small>EDUCAÇÃO</small></div>
+        </div>
+        <div class="login-copy">
+          <p class="eyebrow">Área do aluno</p>
+          <h1>Do terreno à entrega das chaves,<strong class="copper">com método</strong></h1>
+          <p class="lead">Acesse as aulas e os materiais do Método TDOC.</p>
+        </div>
+      </div>
+      <div class="login-panel">
+        <h2>Acesso à plataforma</h2>
+        <p class="muted">Digite seu e-mail para receber o c&oacute;digo de acesso.</p>
+        <form class="login-form" id="loginForm">
+          <label>
+            E-mail
+            <input type="email" name="email" autocomplete="email" required />
+          </label>
+          <button class="primary-button" type="submit">Enviar c&oacute;digo</button>
+        </form>
+        <form class="login-form" id="otpForm" style="display:none;">
+          <fieldset class="otp-fieldset">
+            <legend>C&oacute;digo de 6 d&iacute;gitos</legend>
+            <div class="otp-boxes">
+              <input class="otp-box" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="1" pattern="[0-9]" aria-label="D&iacute;gito 1" />
+              <input class="otp-box" type="text" inputmode="numeric" maxlength="1" pattern="[0-9]" aria-label="D&iacute;gito 2" />
+              <input class="otp-box" type="text" inputmode="numeric" maxlength="1" pattern="[0-9]" aria-label="D&iacute;gito 3" />
+              <input class="otp-box" type="text" inputmode="numeric" maxlength="1" pattern="[0-9]" aria-label="D&iacute;gito 4" />
+              <input class="otp-box" type="text" inputmode="numeric" maxlength="1" pattern="[0-9]" aria-label="D&iacute;gito 5" />
+              <input class="otp-box" type="text" inputmode="numeric" maxlength="1" pattern="[0-9]" aria-label="D&iacute;gito 6" />
+            </div>
+            <input id="otpToken" type="hidden" name="token" required />
+          </fieldset>
+          <button class="primary-button" type="submit">Acessar plataforma</button>
+          <button class="text-link" type="button" id="changeEmailButton">Trocar e-mail</button>
+        </form>
+        <div id="loginStatus" class="login-status" style="display:none;"></div>
+      </div>
+    </section>
+  </template>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="supabase-config.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
