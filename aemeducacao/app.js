@@ -2,6 +2,7 @@ const PLATFORM_ID = "aem-educacao";
 const PLATFORM_COURSE_IDS = ["metodo-tdoc"];
 const CONTACT_URL = "https://wa.me/5524999878760";
 const DEFAULT_COVER = "../assets/acompanhamento-casa.jpg";
+const LOGIN_REDIRECT_URL = "https://amincorporacoes.mainstay-x.com.br/aemeducacao/";
 
 const app = document.querySelector("#app");
 const sidebar = document.querySelector(".sidebar");
@@ -81,7 +82,7 @@ async function requestLoginCode(event) {
   setLoginStatus("Enviando código...");
 
   try {
-    const { error } = await client.auth.signInWithOtp({ email, options: { shouldCreateUser: false } });
+    const { error } = await client.auth.signInWithOtp({ email, options: { shouldCreateUser: false, emailRedirectTo: LOGIN_REDIRECT_URL } });
     if (error) {
       setLoginStatus(getAuthErrorMessage(error, "Não foi possível enviar o código."), true);
       return;
