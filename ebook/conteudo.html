@@ -1,0 +1,393 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Planejamento da Pequena Reforma | A&amp;M Incorporações</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --dark:#131313; --ink:#222; --text:#3a3632; --muted:#7d766e; --line:#e4ddd5; --paper:#fbf8f4;
+  --copper:#c4834f; --copper-hi:#e6b083; --copper-lo:#8a4b26;
+  --head:'Lexend','Segoe UI',system-ui,sans-serif;
+  --body:'Inter','Segoe UI',system-ui,sans-serif;
+}
+@page{size:A4;margin:0}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:#ddd;font-family:var(--body);color:var(--text);-webkit-font-smoothing:antialiased;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.page{width:210mm;height:297mm;margin:0 auto 10mm;background:var(--paper);position:relative;overflow:hidden;padding:22mm 20mm 24mm;page-break-after:always;break-after:page}
+.page:last-child{page-break-after:auto;break-after:auto}
+@media print{html,body{background:var(--paper)}.page{margin:0}}
+
+.folio{position:absolute;left:20mm;right:20mm;bottom:11mm;display:flex;justify-content:space-between;font-size:8.5pt;color:var(--muted);letter-spacing:.08em;border-top:1px solid var(--line);padding-top:4mm}
+.folio b{color:var(--copper-lo);font-weight:600}
+
+h1,h2,h3{font-family:var(--head);color:var(--ink)}
+.chap{font-family:var(--head);font-size:9pt;letter-spacing:.3em;text-transform:uppercase;color:var(--copper);display:flex;align-items:center;gap:4mm;margin-bottom:5mm}
+.chap::before{content:"";width:12mm;height:1px;background:var(--copper)}
+h2{font-size:22pt;font-weight:500;line-height:1.15;margin-bottom:7mm}
+h3{font-size:12.5pt;font-weight:600;margin:6mm 0 2.5mm;color:var(--copper-lo)}
+p,li,td,th{font-size:10.5pt;line-height:1.6}
+p+p{margin-top:3mm}
+ul,ol{padding-left:6mm;margin-top:2mm}
+li+li{margin-top:1.5mm}
+strong{color:var(--ink);font-weight:600}
+
+.box{background:#fff;border:1px solid var(--line);border-left:3px solid var(--copper);border-radius:2mm;padding:4.5mm 5.5mm;margin-top:5mm}
+.box .t{font-family:var(--head);font-size:9pt;letter-spacing:.18em;text-transform:uppercase;color:var(--copper);margin-bottom:2mm;font-weight:500}
+
+.check{list-style:none;padding-left:0}
+.check li{padding-left:7mm;position:relative}
+.check li::before{content:"";position:absolute;left:0;top:1.3mm;width:3.4mm;height:3.4mm;border:1.2px solid var(--copper);border-radius:.6mm}
+
+table{width:100%;border-collapse:collapse;margin-top:4mm;background:#fff}
+th{font-family:var(--head);font-weight:500;font-size:9pt;letter-spacing:.06em;text-transform:uppercase;text-align:left;color:#fff;background:var(--dark);padding:2.6mm 3mm}
+td{border-bottom:1px solid var(--line);padding:2.4mm 3mm;vertical-align:top}
+td.n{width:9mm;color:var(--copper);font-family:var(--head);font-weight:600}
+td.blank{height:8.5mm}
+
+/* capa */
+.cover{background:var(--dark);color:#f1ece6;padding:0;display:flex;flex-direction:column}
+.cover .img{height:150mm;background:url('../assets/acompanhamento-casa.jpg') center/cover;position:relative}
+.cover .img::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,var(--dark) 0%,rgba(19,19,19,.25) 45%,rgba(19,19,19,.1) 100%)}
+.cover .txt{padding:6mm 20mm 0;flex:1;display:flex;flex-direction:column}
+.cover .kick{font-family:var(--head);font-size:9.5pt;letter-spacing:.3em;text-transform:uppercase;color:var(--copper-hi);display:flex;align-items:center;gap:4mm}
+.cover .kick::before{content:"";width:12mm;height:1px;background:var(--copper)}
+.cover h1{color:#f1ece6;font-size:38pt;font-weight:300;line-height:1.05;margin-top:7mm}
+.cover h1 strong{display:block;font-weight:700;color:var(--copper-hi)}
+.cover .sub{font-size:12pt;line-height:1.6;color:#cfc8c0;margin-top:7mm;max-width:150mm;font-weight:300}
+.brand{display:flex;align-items:center;gap:3.5mm;margin-top:auto;padding-bottom:16mm}
+.brand svg{width:13mm;height:11mm;fill:#d9d9d9}
+.brand b{display:block;font-family:var(--head);font-size:14pt;font-weight:500;letter-spacing:.04em;line-height:1}
+.brand small{display:block;font-size:7pt;letter-spacing:.32em;color:#9b948c;margin-top:1.2mm}
+
+/* sumário */
+.toc{list-style:none;padding:0;margin-top:4mm}
+.toc li{display:flex;align-items:baseline;gap:4mm;padding:3.4mm 0;border-bottom:1px solid var(--line);font-size:11.5pt}
+.toc li+li{margin-top:0}
+.toc .num{font-family:var(--head);font-weight:600;color:var(--copper);width:9mm}
+.toc .ttl{flex:1;font-family:var(--head);color:var(--ink)}
+.toc .pg{color:var(--muted);font-size:10pt}
+
+/* etapas */
+.steps{list-style:none;padding:0;counter-reset:s;margin-top:3mm}
+.steps li{counter-increment:s;position:relative;padding:0 0 0 11mm;min-height:8mm}
+.steps li+li{margin-top:2.6mm}
+.steps li::before{content:counter(s,decimal-leading-zero);position:absolute;left:0;top:0;font-family:var(--head);font-weight:600;font-size:10pt;color:var(--copper)}
+
+/* final */
+.end{background:var(--dark);color:#f1ece6}
+.end h2{color:#f1ece6}
+.end p{color:#cfc8c0}
+.end .folio{border-color:#2a2a2a}
+.contacts{margin-top:9mm;display:grid;gap:3mm}
+.contacts div{font-family:var(--head);font-size:13pt;color:var(--copper-hi)}
+.contacts small{display:block;font-family:var(--body);font-size:9pt;color:#9b948c;letter-spacing:.14em;text-transform:uppercase;margin-bottom:1mm}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+  <symbol id="mark" viewBox="0 0 116 100">
+    <path d="M4 96 L36 8 Q38 3 41 8 L58 40 L44 78 L36 60 L22 96 Z"/>
+    <path d="M112 96 L80 8 Q78 3 75 8 L58 40 L72 78 L80 60 L94 96 Z"/>
+    <path d="M58 58 L74 96 L42 96 Z" opacity=".75"/>
+  </symbol>
+</defs></svg>
+
+<!-- 1 CAPA -->
+<section class="page cover">
+  <div class="img"></div>
+  <div class="txt">
+    <div class="kick">E-book gratuito</div>
+    <h1>Planejamento da<strong>pequena reforma</strong></h1>
+    <p class="sub">Um guia prático para tirar a reforma do papel com escopo claro, orçamento sob controle, prazo realista e menos surpresas no meio do caminho.</p>
+    <div class="brand"><svg><use href="#mark"/></svg><div><b>A&amp;M</b><small>INCORPORAÇÕES</small></div></div>
+  </div>
+</section>
+
+<!-- 2 SUMÁRIO -->
+<section class="page">
+  <div class="chap">Sumário</div>
+  <h2>O que você vai encontrar</h2>
+  <ol class="toc">
+    <li><span class="num">01</span><span class="ttl">Por que planejar uma reforma pequena</span><span class="pg">3</span></li>
+    <li><span class="num">02</span><span class="ttl">Objetivo e escopo</span><span class="pg">4</span></li>
+    <li><span class="num">03</span><span class="ttl">Diagnóstico do imóvel</span><span class="pg">5</span></li>
+    <li><span class="num">04</span><span class="ttl">Regras, condomínio e responsável técnico</span><span class="pg">6</span></li>
+    <li><span class="num">05</span><span class="ttl">Orçamento e reserva para imprevistos</span><span class="pg">7</span></li>
+    <li><span class="num">06</span><span class="ttl">Contratação da mão de obra</span><span class="pg">8</span></li>
+    <li><span class="num">07</span><span class="ttl">Compra de materiais</span><span class="pg">9</span></li>
+    <li><span class="num">08</span><span class="ttl">Sequência das etapas e cronograma</span><span class="pg">10</span></li>
+    <li><span class="num">09</span><span class="ttl">Acompanhamento da obra</span><span class="pg">11</span></li>
+    <li><span class="num">10</span><span class="ttl">Entrega e vistoria final</span><span class="pg">12</span></li>
+    <li><span class="num">11</span><span class="ttl">Planilhas para preencher</span><span class="pg">13</span></li>
+  </ol>
+  <div class="folio"><span>A&amp;M Incorporações</span><b>2</b></div>
+</section>
+
+<!-- 3 -->
+<section class="page">
+  <div class="chap">Capítulo 01</div>
+  <h2>Por que planejar uma reforma pequena</h2>
+  <p>Trocar o piso de um quarto, refazer um banheiro, renovar a cozinha ou pintar o apartamento parecem serviços simples. Na prática, é nas reformas pequenas que mais acontecem estouros de orçamento e atrasos, justamente porque começam sem planejamento.</p>
+  <p>A obra pequena tem pouca margem: qualquer item esquecido, como um registro que precisa ser trocado, um rejunte especial ou uma caçamba não prevista, pesa proporcionalmente muito no custo total.</p>
+  <h3>Os erros mais comuns</h3>
+  <ul>
+    <li>Começar a quebrar sem saber exatamente o que vai ser feito;</li>
+    <li>Fechar com o primeiro profissional, sem escopo escrito e sem comparar propostas;</li>
+    <li>Comprar material aos poucos, sem lista, pagando frete várias vezes;</li>
+    <li>Não avisar o condomínio ou não verificar as regras do prédio;</li>
+    <li>Não reservar dinheiro para imprevistos;</li>
+    <li>Pagar adiantado por serviço que ainda não foi executado.</li>
+  </ul>
+  <div class="box"><div class="t">Regra de ouro</div><p>Toda hora gasta planejando no papel economiza dinheiro e retrabalho na obra. Mudar de ideia antes de começar custa zero. Mudar depois do revestimento assentado custa material, mão de obra e prazo.</p></div>
+  <div class="folio"><span>Planejamento da pequena reforma</span><b>3</b></div>
+</section>
+
+<!-- 4 -->
+<section class="page">
+  <div class="chap">Capítulo 02</div>
+  <h2>Objetivo e escopo</h2>
+  <p>Antes de falar em preço, responda com clareza: <strong>por que estou reformando?</strong> Morar melhor, valorizar para vender, alugar, corrigir um problema (infiltração, fiação antiga) ou adaptar o espaço para uma nova necessidade. O objetivo define até onde vale a pena investir.</p>
+  <h3>Separe o essencial do desejável</h3>
+  <p>Monte duas listas. Na primeira, o que <strong>precisa</strong> ser feito. Na segunda, o que <strong>seria bom</strong> fazer se sobrar orçamento. Isso evita que acabamentos caros consumam o dinheiro de itens estruturais.</p>
+  <h3>Escreva o escopo cômodo por cômodo</h3>
+  <p>Para cada ambiente, descreva o que será feito em cada superfície e instalação:</p>
+  <ul>
+    <li><strong>Piso:</strong> manter, trocar, nivelar contrapiso;</li>
+    <li><strong>Paredes:</strong> pintura, revestimento, abertura ou fechamento de vãos;</li>
+    <li><strong>Teto:</strong> pintura, forro de gesso, sanca, iluminação embutida;</li>
+    <li><strong>Elétrica:</strong> novos pontos de tomada, troca de fiação, quadro;</li>
+    <li><strong>Hidráulica:</strong> troca de tubulação, registros, novos pontos;</li>
+    <li><strong>Esquadrias:</strong> portas, janelas, ferragens;</li>
+    <li><strong>Louças, metais e marcenaria.</strong></li>
+  </ul>
+  <div class="box"><div class="t">Dica</div><p>Junte fotos de referência e anote as medidas de cada ambiente (comprimento, largura e pé-direito). Esse material vai servir para orçamento, compra de material e conversa com os profissionais.</p></div>
+  <div class="folio"><span>Planejamento da pequena reforma</span><b>4</b></div>
+</section>
+
+<!-- 5 -->
+<section class="page">
+  <div class="chap">Capítulo 03</div>
+  <h2>Diagnóstico do imóvel</h2>
+  <p>Conhecer o estado atual do imóvel evita descobrir problemas no meio da obra. Faça uma vistoria antes de orçar e, se possível, acompanhe com um profissional.</p>
+  <h3>O que verificar</h3>
+  <ul class="check">
+    <li>Manchas, bolor ou descascamento que indiquem infiltração;</li>
+    <li>Trincas e fissuras em paredes, teto e piso;</li>
+    <li>Pisos ocos (som diferente ao bater) ou soltos;</li>
+    <li>Idade e estado da fiação, disjuntores e quadro de distribuição;</li>
+    <li>Pressão da água, vazamentos, registros que não fecham bem;</li>
+    <li>Ralos com mau cheiro ou escoamento lento;</li>
+    <li>Esquadrias com folga, ferrugem ou entrada de água;</li>
+    <li>Localização de pilares, vigas e paredes que não podem ser removidas;</li>
+    <li>Prumadas de água, esgoto e gás que passam pelo imóvel.</li>
+  </ul>
+  <div class="box"><div class="t">Atenção</div><p>Paredes e lajes podem ter função estrutural. Nunca remova ou abra vãos sem a avaliação de um engenheiro ou arquiteto. Em imóveis antigos, a planta original nem sempre corresponde ao que foi construído.</p></div>
+  <div class="folio"><span>Planejamento da pequena reforma</span><b>5</b></div>
+</section>
+
+<!-- 6 -->
+<section class="page">
+  <div class="chap">Capítulo 04</div>
+  <h2>Regras, condomínio e responsável técnico</h2>
+  <h3>Em apartamentos</h3>
+  <p>A norma ABNT NBR 16280 trata das reformas em edificações. Em linhas gerais, antes de iniciar a obra o morador apresenta ao síndico um plano de reforma, e as intervenções que podem afetar a segurança da edificação exigem um responsável técnico, com ART (engenheiro) ou RRT (arquiteto).</p>
+  <ul>
+    <li>Leia o regimento interno: horários de obra, dias permitidos, uso de elevador e descarte de entulho;</li>
+    <li>Envie a documentação ao síndico com antecedência e aguarde a liberação;</li>
+    <li>Avise os vizinhos sobre o período de barulho.</li>
+  </ul>
+  <h3>Em casas</h3>
+  <p>Verifique na prefeitura se o serviço exige alvará ou comunicação de obra. Reformas sem alteração de área ou estrutura costumam ter exigências menores, mas as regras variam de município para município.</p>
+  <h3>Entulho</h3>
+  <p>Planeje o descarte: caçamba (verifique se precisa de autorização para ficar na rua), sacos de entulho recolhidos por empresa licenciada ou ecoponto da cidade.</p>
+  <div class="box"><div class="t">Quando chamar um profissional</div><p>Mudanças em paredes, instalações de gás, alterações elétricas relevantes, troca de revestimento em área molhada com impermeabilização e qualquer dúvida estrutural pedem engenheiro ou arquiteto responsável.</p></div>
+  <div class="folio"><span>Planejamento da pequena reforma</span><b>6</b></div>
+</section>
+
+<!-- 7 -->
+<section class="page">
+  <div class="chap">Capítulo 05</div>
+  <h2>Orçamento e reserva para imprevistos</h2>
+  <p>O orçamento de uma reforma tem quatro blocos. Estime cada um separadamente:</p>
+  <ol class="steps">
+    <li><strong>Mão de obra:</strong> por empreitada (valor fechado pelo serviço) ou por diária. Prefira empreitada com escopo escrito.</li>
+    <li><strong>Materiais básicos:</strong> cimento, areia, argamassa, rejunte, tubos, fios, massa, tinta.</li>
+    <li><strong>Acabamentos:</strong> revestimentos, louças, metais, luminárias, portas.</li>
+    <li><strong>Custos indiretos:</strong> caçamba, frete, proteção de piso, limpeza, projeto e ART/RRT.</li>
+  </ol>
+  <h3>Reserve uma margem</h3>
+  <p>Separe de <strong>10% a 15%</strong> do valor total para imprevistos. Em imóveis antigos ou com instalações desconhecidas, considere uma margem maior. Se a reserva não for usada, ela vira economia.</p>
+  <h3>Como pedir orçamentos</h3>
+  <ul>
+    <li>Peça pelo menos três propostas com o <strong>mesmo escopo escrito</strong>;</li>
+    <li>Exija que a proposta discrimine o que está incluso e o que não está;</li>
+    <li>Compare prazo, forma de pagamento e garantia, não só preço;</li>
+    <li>Desconfie de valores muito abaixo da média.</li>
+  </ul>
+  <div class="box"><div class="t">Dica</div><p>Defina um teto de gasto antes de ver os orçamentos. Se as propostas ficarem acima do teto, volte para a lista de itens desejáveis e corte por ali.</p></div>
+  <div class="folio"><span>Planejamento da pequena reforma</span><b>7</b></div>
+</section>
+
+<!-- 8 -->
+<section class="page">
+  <div class="chap">Capítulo 06</div>
+  <h2>Contratação da mão de obra</h2>
+  <h3>Como escolher</h3>
+  <ul>
+    <li>Peça indicações e veja obras anteriores do profissional, se possível pessoalmente;</li>
+    <li>Converse com clientes antigos sobre prazo, limpeza e organização;</li>
+    <li>Confirme quem vai executar cada serviço (pedreiro, eletricista, encanador, pintor, gesseiro).</li>
+  </ul>
+  <h3>O que colocar no contrato</h3>
+  <ul class="check">
+    <li>Descrição detalhada dos serviços, cômodo por cômodo;</li>
+    <li>Quem fornece os materiais e as ferramentas;</li>
+    <li>Prazo de início e de conclusão;</li>
+    <li>Valor total e cronograma de pagamento;</li>
+    <li>Responsabilidade pela limpeza e pelo descarte de entulho;</li>
+    <li>Garantia dos serviços;</li>
+    <li>O que acontece em caso de atraso ou serviço mal executado.</li>
+  </ul>
+  <h3>Pagamento por etapa concluída</h3>
+  <p>Evite adiantar a maior parte do valor. Uma forma equilibrada é um sinal pequeno na assinatura e os demais pagamentos vinculados a etapas concluídas e conferidas, deixando uma parcela final para depois da vistoria de entrega.</p>
+  <div class="folio"><span>Planejamento da pequena reforma</span><b>8</b></div>
+</section>
+
+<!-- 9 -->
+<section class="page">
+  <div class="chap">Capítulo 07</div>
+  <h2>Compra de materiais</h2>
+  <p>Material faltando para a obra e material sobrando parado em casa custam dinheiro. A compra precisa seguir uma lista e o cronograma.</p>
+  <h3>Monte a lista com o profissional</h3>
+  <p>Peça ao responsável pela execução o levantamento de quantidades. Para revestimentos, considere a perda de corte: em geral se compra uma margem a mais sobre a área, maior em paginações diagonais ou peças grandes.</p>
+  <h3>Boas práticas</h3>
+  <ul>
+    <li>Compre revestimentos do <strong>mesmo lote</strong> para evitar diferença de tonalidade;</li>
+    <li>Guarde algumas peças sobressalentes para manutenção futura;</li>
+    <li>Concentre as compras para negociar desconto e reduzir frete;</li>
+    <li>Confira prazos de entrega de itens sob encomenda (marcenaria, vidros, bancadas);</li>
+    <li>Confira a mercadoria na entrega antes de assinar o recebimento;</li>
+    <li>Defina um local seco e protegido para armazenar o material.</li>
+  </ul>
+  <div class="box"><div class="t">Itens que costumam ser esquecidos</div><p>Espaçadores, rejunte, rodapés, soleiras, peitoris, ralos, sifões, engates flexíveis, caixas de passagem, espelhos de tomada, lixas, fita crepe, lona plástica e papelão para proteção do piso.</p></div>
+  <div class="folio"><span>Planejamento da pequena reforma</span><b>9</b></div>
+</section>
+
+<!-- 10 -->
+<section class="page">
+  <div class="chap">Capítulo 08</div>
+  <h2>Sequência das etapas e cronograma</h2>
+  <p>A ordem certa evita quebrar o que já foi feito. A sequência típica de uma pequena reforma é:</p>
+  <ol class="steps">
+    <li><strong>Proteção</strong> de piso, móveis e áreas que não serão reformadas.</li>
+    <li><strong>Demolição e retirada</strong> de revestimentos, louças e entulho.</li>
+    <li><strong>Instalações</strong> hidráulicas, elétricas e de gás embutidas.</li>
+    <li><strong>Alvenaria e reboco</strong>: fechamento de rasgos, ajustes de paredes.</li>
+    <li><strong>Impermeabilização</strong> de áreas molhadas, com teste de estanqueidade.</li>
+    <li><strong>Contrapiso</strong> e regularização.</li>
+    <li><strong>Revestimentos</strong> de parede e piso, rejunte.</li>
+    <li><strong>Forro de gesso</strong> e sancas.</li>
+    <li><strong>Pintura</strong>: preparação, massa, lixa e demãos.</li>
+    <li><strong>Instalação final</strong> de louças, metais, tomadas, luminárias e marcenaria.</li>
+    <li><strong>Limpeza fina</strong> e vistoria.</li>
+  </ol>
+  <h3>Monte o cronograma</h3>
+  <p>Para cada etapa, defina duração, profissional responsável e materiais que precisam estar na obra antes do início. Considere tempos de cura e secagem, que não podem ser acelerados, e acrescente uma folga ao prazo total.</p>
+  <div class="folio"><span>Planejamento da pequena reforma</span><b>10</b></div>
+</section>
+
+<!-- 11 -->
+<section class="page">
+  <div class="chap">Capítulo 09</div>
+  <h2>Acompanhamento da obra</h2>
+  <p>Mesmo uma reforma pequena precisa de alguém acompanhando. Visitas frequentes evitam que erros fiquem escondidos debaixo do revestimento.</p>
+  <h3>Rotina de acompanhamento</h3>
+  <ul class="check">
+    <li>Visite a obra em dias alternados ou no fim de cada etapa;</li>
+    <li>Fotografe as instalações antes de serem fechadas, com trena aparecendo, para saber por onde passam tubos e fios;</li>
+    <li>Confira se o serviço segue o escopo e o projeto;</li>
+    <li>Registre todos os gastos em uma planilha, no mesmo dia;</li>
+    <li>Atualize o cronograma e antecipe a compra do que vem a seguir;</li>
+    <li>Formalize por escrito (mensagem ou e-mail) qualquer alteração de escopo e de valor.</li>
+  </ul>
+  <h3>Mudanças no meio da obra</h3>
+  <p>Toda alteração tem impacto em custo e prazo. Antes de aprovar, peça o valor e o novo prazo por escrito. Pequenas mudanças somadas são uma das principais causas de estouro de orçamento.</p>
+  <div class="folio"><span>Planejamento da pequena reforma</span><b>11</b></div>
+</section>
+
+<!-- 12 -->
+<section class="page">
+  <div class="chap">Capítulo 10</div>
+  <h2>Entrega e vistoria final</h2>
+  <p>Antes de liberar o último pagamento, faça uma vistoria completa com calma e com boa iluminação.</p>
+  <h3>Checklist de entrega</h3>
+  <ul class="check">
+    <li>Pisos sem peças ocas, trincadas ou desniveladas; rejunte uniforme;</li>
+    <li>Paredes e teto sem manchas, ondulações ou falhas de pintura;</li>
+    <li>Todas as tomadas e interruptores funcionando; disjuntores identificados;</li>
+    <li>Torneiras, chuveiro e descarga sem vazamento; boa vazão;</li>
+    <li>Ralos com caimento correto, sem empoçamento;</li>
+    <li>Portas e janelas abrindo e fechando sem esforço;</li>
+    <li>Louças e metais firmes e vedados com silicone;</li>
+    <li>Sobras de material separadas e entulho removido;</li>
+    <li>Limpeza fina concluída.</li>
+  </ul>
+  <h3>Guarde a documentação</h3>
+  <p>Contratos, notas fiscais, garantias de produtos, fotos das instalações embutidas, ART ou RRT e manuais de equipamentos. Esse material é útil para manutenção e valoriza o imóvel numa venda.</p>
+  <div class="folio"><span>Planejamento da pequena reforma</span><b>12</b></div>
+</section>
+
+<!-- 13 -->
+<section class="page">
+  <div class="chap">Capítulo 11</div>
+  <h2>Planilhas para preencher</h2>
+  <h3>Escopo por ambiente</h3>
+  <table>
+    <tr><th>Ambiente</th><th>O que será feito</th><th>Essencial?</th></tr>
+    <tr><td class="blank"></td><td></td><td></td></tr>
+    <tr><td class="blank"></td><td></td><td></td></tr>
+    <tr><td class="blank"></td><td></td><td></td></tr>
+    <tr><td class="blank"></td><td></td><td></td></tr>
+  </table>
+  <h3>Orçamento</h3>
+  <table>
+    <tr><th>Bloco</th><th>Previsto (R$)</th><th>Realizado (R$)</th></tr>
+    <tr><td>Mão de obra</td><td></td><td></td></tr>
+    <tr><td>Materiais básicos</td><td></td><td></td></tr>
+    <tr><td>Acabamentos</td><td></td><td></td></tr>
+    <tr><td>Custos indiretos</td><td></td><td></td></tr>
+    <tr><td>Reserva (10% a 15%)</td><td></td><td></td></tr>
+    <tr><td><strong>Total</strong></td><td></td><td></td></tr>
+  </table>
+  <h3>Cronograma</h3>
+  <table>
+    <tr><th>Etapa</th><th>Responsável</th><th>Início</th><th>Fim</th></tr>
+    <tr><td class="blank"></td><td></td><td></td><td></td></tr>
+    <tr><td class="blank"></td><td></td><td></td><td></td></tr>
+    <tr><td class="blank"></td><td></td><td></td><td></td></tr>
+    <tr><td class="blank"></td><td></td><td></td><td></td></tr>
+  </table>
+  <div class="folio"><span>Planejamento da pequena reforma</span><b>13</b></div>
+</section>
+
+<!-- 14 -->
+<section class="page end">
+  <div class="chap">A&amp;M Incorporações</div>
+  <h2>Do terreno à entrega das chaves</h2>
+  <p>A A&amp;M Incorporações atua em construção e incorporação e acompanha construtores que querem estruturar o próximo passo. Se você tiver dúvidas sobre sua reforma ou sobre construir para vender, fale com a gente.</p>
+  <div class="contacts">
+    <div><small>WhatsApp</small>(24) 99987-8760</div>
+    <div><small>WhatsApp</small>(21) 98371-0895</div>
+    <div><small>Site</small>amincorporacoes.mainstay-x.com.br</div>
+  </div>
+  <div class="brand" style="position:absolute;left:20mm;bottom:12mm;padding:0"><svg><use href="#mark"/></svg><div><b>A&amp;M</b><small>INCORPORAÇÕES</small></div></div>
+</section>
+
+</body>
+</html>
