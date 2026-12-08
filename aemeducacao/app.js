@@ -3,6 +3,28 @@ const PLATFORM_COURSE_IDS = ["metodo-tdoc"];
 const CONTACT_URL = "https://wa.me/5524999878760";
 const DEFAULT_COVER = "../assets/acompanhamento-casa.jpg";
 const LOGIN_REDIRECT_URL = "https://amincorporacoes.mainstay-x.com.br/aemeducacao/";
+const FREE_COURSES = [
+  {
+    id: "aulas-abertas",
+    titulo: "Aulas abertas",
+    capa: DEFAULT_COVER,
+    descricao: "Aulas gratuitas da A&M Educação, liberadas para todos os alunos.",
+    liberado_em: "",
+    validade_ate: "",
+    gratuito: true,
+    materiais: [
+      {
+        id: "aula-vendas-corretoras",
+        tipo: "video",
+        formato: "video",
+        titulo: "Preparando corretoras para o lançamento",
+        descricao: "Aula de vendas com Gerson Marçola para corretoras.",
+        duracao: "Aula gratuita",
+        url: "https://player-vz-b9ef5310-065.tv.pandavideo.com.br/embed/?v=bfd4460d-f382-4adb-87dd-6b4c7d7f7d4c"
+      }
+    ]
+  }
+];
 
 const app = document.querySelector("#app");
 const sidebar = document.querySelector(".sidebar");
@@ -232,6 +254,9 @@ async function loadStudentState() {
       validade_ate: access?.valid_until || "",
       materiais: (materialsByCourse.get(courseId) || []).map(mapRemoteMaterial).filter(item => item.tipo !== "certificado")
     };
+  });
+  FREE_COURSES.forEach(curso => {
+    state.cursos.push({ ...curso, materiais: curso.materiais.map(item => ({ ...item })) });
   });
   updateCourseProgress();
 }
