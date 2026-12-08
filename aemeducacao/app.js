@@ -256,7 +256,7 @@ async function loadStudentState() {
     };
   });
   FREE_COURSES.forEach(curso => {
-    state.cursos.push({ ...curso, materiais: curso.materiais.map(item => ({ ...item })) });
+    state.cursos.push({ ...curso, materiais: curso.materiais.map(item => ({ ...item, gratuito: true })) });
   });
   updateCourseProgress();
 }
@@ -376,8 +376,10 @@ function renderCourseBand(curso) {
       <div class="course-band-body">
         <strong>${escapeHtml(curso.titulo)}</strong>
         ${curso.descricao ? `<p>${escapeHtml(curso.descricao)}</p>` : ""}
-        <small>${proxima ? `Próxima aula: ${escapeHtml(proxima.titulo)}${proxima.duracao ? ` · ${escapeHtml(proxima.duracao)}` : ""}` : `${curso.aulasConcluidas} de ${curso.aulasTotal} aulas concluídas`}</small>
-        <div class="progress-bar"><span style="width: ${Number(curso.progresso || 0)}%"></span></div>
+        ${curso.gratuito
+          ? `<small>${curso.aulasTotal} ${curso.aulasTotal === 1 ? "aula gratuita" : "aulas gratuitas"}</small>`
+          : `<small>${proxima ? `Próxima aula: ${escapeHtml(proxima.titulo)}${proxima.duracao ? ` · ${escapeHtml(proxima.duracao)}` : ""}` : `${curso.aulasConcluidas} de ${curso.aulasTotal} aulas concluídas`}</small>
+        <div class="progress-bar"><span style="width: ${Number(curso.progresso || 0)}%"></span></div>`}
       </div>
       <span class="course-band-cta">Acessar</span>
     </a>`;
@@ -506,7 +508,7 @@ function renderVideoPlaylistItem(video, index, isActive) {
       <span class="video-thumb-copy">
         <strong>${escapeHtml(video.titulo)}</strong>
         <small>${escapeHtml(video.duracao || "")}</small>
-        <em data-playlist-status="${escapeAttribute(video.id)}">${!isVideoReleased(video) ? "Em breve" : checked ? "Concluída" : "Pendente"}</em>
+        ${video.gratuito ? "" : `<em data-playlist-status="${escapeAttribute(video.id)}">${!isVideoReleased(video) ? "Em breve" : checked ? "Concluída" : "Pendente"}</em>`}
       </span>
     </button>
   `;
@@ -549,6 +551,7 @@ function renderMaterialItem(item) {
 }
 
 function renderMaterialCompletionControl(item) {
+  if (item.gratuito) return "";
   if (!isVideoReleased(item)) {
     return `<span class="completion-check is-locked"><span>Disponível após a liberação</span></span>`;
   }
@@ -610,7 +613,7 @@ function renderProfile() {
         <div><dt>E-mail</dt><dd>${escapeHtml(state.aluno.email)}</dd></div>
         <div><dt>Cursos liberados</dt><dd>${state.cursos.length}</dd></div>
         ${state.cursos.map(curso => `
-        <div><dt>${escapeHtml(curso.titulo)}</dt><dd>${curso.aulasConcluidas} de ${curso.aulasTotal} aulas concluídas${curso.validade_ate ? ` · acesso até ${formatDate(curso.validade_ate)}` : ""}</dd></div>`).join("")}
+        <div><dt>${escapeHtml(curso.titulo)}</dt><dd>${curso.gratuito ? "Gratuito" : `${curso.aulasConcluidas} de ${curso.aulasTotal} aulas concluídas`}${curso.validade_ate ? ` · acesso até ${formatDate(curso.validade_ate)}` : ""}</dd></div>`).join("")}
       </dl>
     </section>
   `;
