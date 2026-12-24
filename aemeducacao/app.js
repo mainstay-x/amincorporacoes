@@ -92,33 +92,49 @@ function renderLogin(message = "", isError = false) {
   document.querySelector("#otpForm").addEventListener("submit", verifyLoginCode);
   bindOtpInputs();
   document.querySelector("#changeEmailButton").addEventListener("click", () => {
+    otpRequestId += 1;
     pendingOtpEmail = "";
     renderLogin();
   });
 }
 
+let otpRequestId = 0;
+
 async function requestLoginCode(event) {
   event.preventDefault();
   const data = Object.fromEntries(new FormData(event.currentTarget).entries());
   const email = String(data.email || "").trim().toLowerCase();
-  setLoginStatus("Enviando código...");
-
-  try {
-    const { error } = await client.auth.signInWithOtp({ email, options: { shouldCreateUser: false, emailRedirectTo: LOGIN_REDIRECT_URL } });
-    if (error) {
-      setLoginStatus(getAuthErrorMessage(error, "Não foi possível enviar o código."), true);
-      return;
-    }
-  } catch (error) {
-    setLoginStatus(getAuthErrorMessage(error, "Erro de comunicação ao enviar o código."), true);
-    return;
-  }
+  const requestId = ++otpRequestId;
+  const waitNote = "O e-mail pode levar até 1 minuto para chegar. Confira também a caixa de spam.";
 
   pendingOtpEmail = email;
-  document.querySelector("#loginForm").style.display = "none";
-  document.querySelector("#otpForm").style.display = "grid";
-  document.querySelector(".otp-box")?.focus();
-  setLoginStatus("Código enviado. Verifique seu e-mail.");
+  showOtpStep(true);
+  setLoginStatus(`Enviando o código para ${email}. ${waitNote}`);
+
+  let error = null;
+  try {
+    ({ error } = await client.auth.signInWithOtp({ email, options: { shouldCreateUser: false, emailRedirectTo: LOGIN_REDIRECT_URL } }));
+  } catch (caught) {
+    error = caught;
+  }
+  if (requestId !== otpRequestId || pendingOtpEmail !== email) return;
+
+  if (error) {
+    pendingOtpEmail = "";
+    showOtpStep(false);
+    setLoginStatus(getAuthErrorMessage(error, "Não foi possível enviar o código."), true);
+    return;
+  }
+  setLoginStatus(`Código enviado para ${email}. ${waitNote}`);
+}
+
+function showOtpStep(visible) {
+  const loginForm = document.querySelector("#loginForm");
+  const otpForm = document.querySelector("#otpForm");
+  if (!loginForm || !otpForm) return;
+  loginForm.style.display = visible ? "none" : "grid";
+  otpForm.style.display = visible ? "grid" : "none";
+  if (visible) document.querySelector(".otp-box")?.focus();
 }
 
 function bindOtpInputs() {
