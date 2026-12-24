@@ -206,35 +206,40 @@ async function loadStudentState() {
   const usuario = sessionData?.session?.user;
   if (!usuario) throw new Error("Sessão expirada. Entre novamente.");
 
-  const { data: student, error: studentError } = await client
-    .from("students")
-    .select("id,name,email,auth_user_id")
-    .eq("auth_user_id", usuario.id)
-    .maybeSingle();
+  const [studentResult, accessResult, coursesResult, materialsResult] = await Promise.all([
+    client.from("students")
+      .select("id,name,email,auth_user_id")
+      .eq("auth_user_id", usuario.id)
+      .maybeSingle(),
+    client.from("course_access")
+      .select("course_id,valid_until,granted_at,source,students!inner(auth_user_id)")
+      .eq("students.auth_user_id", usuario.id)
+      .in("course_id", PLATFORM_COURSE_IDS),
+    client.from("courses")
+      .select("id,title,description,cover_path,status")
+      .in("id", PLATFORM_COURSE_IDS),
+    client.from("materials")
+      .select("id,course_id,type,title,description,format,duration,sort_order,public_url")
+      .in("course_id", PLATFORM_COURSE_IDS)
+      .order("sort_order", { ascending: true })
+  ]);
 
+  const { data: student, error: studentError } = studentResult;
   if (studentError) throw new Error(studentError.message);
   if (!student) throw new Error("Este login ainda não possui perfil de aluno.");
-
-  const { data: accessRows, error: accessError } = await client
-    .from("course_access")
-    .select("course_id,valid_until,granted_at,source")
-    .eq("student_id", student.id)
-    .in("course_id", PLATFORM_COURSE_IDS);
-
-  if (accessError) throw new Error(accessError.message);
+  let accessRows = accessResult.data;
+  if (accessResult.error) {
+    const fallback = await client.from("course_access")
+      .select("course_id,valid_until,granted_at,source")
+      .eq("student_id", student.id)
+      .in("course_id", PLATFORM_COURSE_IDS);
+    if (fallback.error) throw new Error(fallback.error.message);
+    accessRows = fallback.data;
+  }
 
   const today = new Date().toISOString().slice(0, 10);
   const activeRows = (accessRows || []).filter(row => !row.valid_until || row.valid_until >= today);
   const courseIds = [...new Set(activeRows.map(item => item.course_id).filter(Boolean))];
-
-  const [coursesResult, materialsResult] = await Promise.all([
-    courseIds.length
-      ? client.from("courses").select("id,title,description,cover_path,status").in("id", courseIds)
-      : Promise.resolve({ data: [], error: null }),
-    courseIds.length
-      ? client.from("materials").select("id,course_id,type,title,description,format,duration,sort_order,public_url").in("course_id", courseIds).order("sort_order", { ascending: true })
-      : Promise.resolve({ data: [], error: null })
-  ]);
 
   const accessByCourse = new Map(activeRows.map(item => [item.course_id, item]));
   const materialsByCourse = groupRowsBy(materialsResult.error ? [] : materialsResult.data || [], "course_id");
