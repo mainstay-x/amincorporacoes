@@ -75,7 +75,7 @@ h4 { font-weight: 500; font-size: 15px; }
 .login-screen { position: relative; isolation: isolate; overflow: hidden; min-height: 100vh; min-height: 100svh; display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, .95fr); background: #0c0c0c; }
 .login-side { position: relative; z-index: 1; display: flex; flex-direction: column; gap: 32px; padding: clamp(24px, 5vh, 48px) clamp(24px, 5vw, 80px); }
 .build-stage { position: absolute; inset: 0; z-index: 0; overflow: hidden; pointer-events: none; background: radial-gradient(ellipse at 45% 60%, #1d1a17 0%, #0c0c0c 70%); }
-.build-stage::before { content: ""; position: absolute; inset: 0; background-image: linear-gradient(rgba(230, 176, 131, .07) 1px, transparent 1px), linear-gradient(90deg, rgba(230, 176, 131, .07) 1px, transparent 1px); background-size: 48px 48px; animation: fade-out 1.2s ease 3.4s both; }
+.build-stage::before { content: ""; position: absolute; inset: 0; background-image: linear-gradient(rgba(230, 176, 131, .1) 1px, transparent 1px), linear-gradient(90deg, rgba(230, 176, 131, .1) 1px, transparent 1px), linear-gradient(rgba(230, 176, 131, .04) 1px, transparent 1px), linear-gradient(90deg, rgba(230, 176, 131, .04) 1px, transparent 1px); background-size: 120px 120px, 120px 120px, 24px 24px, 24px 24px; }
 .build-frame { position: absolute; left: 50%; bottom: 0; height: 86%; aspect-ratio: 1280 / 970; transform: translateX(-50%); -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 14%, #000 86%, transparent 100%), linear-gradient(180deg, transparent 0, #000 9%); -webkit-mask-composite: source-in; mask-image: linear-gradient(90deg, transparent 0, #000 14%, #000 86%, transparent 100%), linear-gradient(180deg, transparent 0, #000 9%); mask-composite: intersect; animation: lights-on 1.4s ease 2.9s both; }
 .build-photo, .build-piece { position: absolute; inset: 0; background: url("../assets/acompanhamento-casa.jpg") center / 100% 100% no-repeat; }
 .build-photo { animation: fade-in 1.4s ease 3s both; }
@@ -93,11 +93,39 @@ h4 { font-weight: 500; font-size: 15px; }
 .build-shade { position: absolute; inset: 0; background: linear-gradient(90deg, rgba(12, 12, 12, .9) 0%, rgba(12, 12, 12, .55) 30%, rgba(12, 12, 12, 0) 52%, rgba(12, 12, 12, 0) 70%, rgba(12, 12, 12, .3) 100%); opacity: 0; animation: fade-in 1.6s ease 3s both; }
 .login-side > .brand { animation: rise-in .9s ease .1s both; }
 .login-copy .eyebrow { animation: rise-in .9s ease .3s both; }
-.login-copy h1 .w1, .login-copy h1 .w2, .login-copy h1 .w3 { display: inline-block; animation: rise-in 1s cubic-bezier(.2, .8, .2, 1) both; }
-.login-copy h1 .w1 { animation-delay: .5s; }
-.login-copy h1 .w2 { animation-delay: 1.7s; }
-.login-copy h1 .w3 { display: block; animation-delay: 3.2s; }
 .login-copy .lead { animation: rise-in 1s ease 3.6s both; }
+.build-plan { position: absolute; inset: 0; width: 100%; height: 100%; opacity: .85; }
+.pl-wall, .pl-thin, .pl-dim, .pl-axis { fill: none; stroke: rgba(230, 176, 131, .5); vector-effect: non-scaling-stroke; stroke-dasharray: 1; stroke-dashoffset: 1; animation: draw 2.2s ease-out .1s forwards; }
+.pl-wall { stroke-width: 1.4; }
+.pl-thin { stroke-width: .8; stroke: rgba(230, 176, 131, .38); animation-delay: .5s; }
+.pl-dim { stroke-width: .8; stroke: rgba(230, 176, 131, .45); animation-delay: .9s; }
+.pl-axis { stroke-width: .8; stroke-dasharray: 6 6; stroke-dashoffset: 0; stroke: rgba(230, 176, 131, .3); animation: fade-in 1s ease .9s both; }
+.pl-txt { font-family: "IBM Plex Mono", monospace; font-size: 15px; letter-spacing: .12em; fill: rgba(230, 176, 131, .55); animation: fade-in 1s ease 1.3s both; }
+.pl-ax { font-size: 14px; }
+.plan-stamp { position: absolute; right: 24px; bottom: 24px; display: grid; grid-template-columns: 1fr 1fr; border: 1px solid rgba(230, 176, 131, .45); font-family: "IBM Plex Mono", monospace; font-size: 10px; letter-spacing: .14em; color: rgba(230, 176, 131, .75); background: rgba(12, 12, 12, .55); animation: fade-in 1s ease 1.2s both; }
+.plan-stamp > * { padding: 6px 10px; border-top: 1px solid rgba(230, 176, 131, .3); grid-column: 1 / -1; font-style: normal; }
+.plan-stamp b { border-top: 0; font-weight: 500; color: #e6b083; }
+.plan-stamp i { grid-column: auto; }
+.plan-stamp i + i { border-left: 1px solid rgba(230, 176, 131, .3); }
+.login-screen .eyebrow, .login-copy .lead, .login-panel .muted, .login-form label, .otp-fieldset legend { font-family: "IBM Plex Mono", monospace; letter-spacing: .06em; }
+.login-screen .eyebrow { letter-spacing: .2em; font-size: 11px; }
+.login-panel h2 { font-family: "Barlow Condensed", var(--head); font-weight: 600; text-transform: uppercase; letter-spacing: .08em; font-size: 26px; }
+.draft-title { font-family: "Barlow Condensed", var(--head); font-weight: 600; text-transform: uppercase; letter-spacing: .03em; font-size: clamp(46px, 7.4vh, 84px) !important; line-height: .98 !important; display: grid; gap: .12em; }
+.draft-title .ln { position: relative; display: block; width: max-content; max-width: 100%; padding: .04em 0; }
+.draft-title .ln::before, .draft-title .ln::after { content: ""; position: absolute; left: -14px; right: -28px; height: 1px; background: rgba(230, 176, 131, .55); transform-origin: left; transform: scaleX(0); animation: guide-line 2.4s ease both; }
+.draft-title .ln::before { top: .1em; }
+.draft-title .ln::after { bottom: .06em; }
+.draft-title .tx { display: block; color: transparent; -webkit-text-stroke: 1px #e6b083; clip-path: inset(-10% 100% -10% 0); animation: letter-draw 1s cubic-bezier(.45, 0, .2, 1) both, letter-fill .7s ease both; }
+.draft-title .l3 .tx { --fill: #d9965f; }
+.draft-title .l1::before, .draft-title .l1::after { animation-delay: .3s; }
+.draft-title .l1 .tx { animation-delay: .55s, 1.45s; }
+.draft-title .l2::before, .draft-title .l2::after { animation-delay: 1.3s; }
+.draft-title .l2 .tx { animation-delay: 1.55s, 2.45s; }
+.draft-title .l3::before, .draft-title .l3::after { animation-delay: 2.5s; }
+.draft-title .l3 .tx { animation-delay: 2.75s, 3.4s; }
+@keyframes guide-line { 0% { transform: scaleX(0); opacity: 1; } 35% { transform: scaleX(1); opacity: 1; } 80% { opacity: 1; } 100% { transform: scaleX(1); opacity: .18; } }
+@keyframes letter-draw { from { clip-path: inset(-10% 100% -10% 0); } to { clip-path: inset(-10% -4% -10% 0); } }
+@keyframes letter-fill { from { color: transparent; -webkit-text-stroke-color: #e6b083; } to { color: var(--fill, #f1ece6); -webkit-text-stroke-color: transparent; } }
 @keyframes draw { to { stroke-dashoffset: 0; } }
 @keyframes guide { 0% { opacity: 0; } 20%, 70% { opacity: 1; } 100% { opacity: 0; } }
 @keyframes piece-drop { from { transform: translateY(-42%); opacity: 0; } 35% { opacity: 1; } to { transform: none; opacity: 1; } }
@@ -241,7 +269,11 @@ h4 { font-weight: 500; font-size: 15px; }
   .main-stage { margin-left: 0; padding: 28px 18px 48px; }
   .login-screen { grid-template-columns: 1fr; }
   .login-side { min-height: 0; padding-bottom: 8px; }
-  .login-copy { margin: 18vh 0 0; }
+  .login-copy { margin: 18vh 0 0; min-width: 0; }
+  .login-side { min-width: 0; }
+  .draft-title { font-size: min(10.4vw, 46px) !important; }
+  .draft-title .ln { width: auto; }
+  .plan-stamp { display: none; }
   .login-panel { margin: 12px auto 32px; }
   .build-frame { height: auto; width: 170vw; bottom: auto; top: 12vh; }
   .build-shade { background: linear-gradient(180deg, rgba(12, 12, 12, .5) 0%, rgba(12, 12, 12, .2) 30%, rgba(12, 12, 12, .55) 58%, rgba(12, 12, 12, .85) 100%); }
