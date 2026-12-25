@@ -62,13 +62,36 @@
 
   <template id="loginTemplate">
     <section class="login-screen">
+      <div class="build-stage" aria-hidden="true">
+        <div class="build-frame">
+          <div class="build-photo"></div>
+          <svg class="build-blueprint" viewBox="0 0 900 682" preserveAspectRatio="none">
+            <path class="bp-line" pathLength="1" d="M0 672H900"/>
+            <rect class="bp-line" pathLength="1" x="14" y="262" width="464" height="410"/>
+            <rect class="bp-line" pathLength="1" x="466" y="290" width="422" height="382"/>
+            <rect class="bp-line" pathLength="1" x="126" y="40" width="539" height="222"/>
+            <rect class="bp-line" pathLength="1" x="600" y="55" width="280" height="240"/>
+            <rect class="bp-line" pathLength="1" x="182" y="25" width="371" height="23"/>
+            <rect class="bp-line" pathLength="1" x="222" y="298" width="100" height="340"/>
+            <path class="bp-guide" d="M14 0V672M478 0V672M126 0V262M665 0V262M888 0V672"/>
+          </svg>
+          <div class="build-piece p1"></div>
+          <div class="build-piece p2"></div>
+          <div class="build-piece p3"></div>
+          <div class="build-piece p4"></div>
+          <div class="build-piece p5"></div>
+          <div class="build-piece p6"></div>
+          <div class="build-glow"></div>
+        </div>
+        <div class="build-shade"></div>
+      </div>
       <div class="login-side">
         <div class="brand brand-lg">
           <svg role="img" aria-label="A&amp;M Educação"><use href="#mark"/></svg>
         </div>
         <div class="login-copy">
           <p class="eyebrow">A&amp;M Educação · Área do aluno</p>
-          <h1>Do terreno à entrega das chaves,<strong class="copper">com método</strong></h1>
+          <h1><span class="w1">Do terreno</span> <span class="w2">à entrega das chaves,</span><strong class="copper w3">com método</strong></h1>
           <p class="lead">Acesse as aulas e os materiais do Método TDOC.</p>
         </div>
       </div>
