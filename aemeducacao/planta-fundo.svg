@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000">
+<style>
+path,circle{fill:none;stroke:#e6b083;stroke-opacity:0.19;stroke-width:1.2}
+.pl-thin{stroke-opacity:0.13;stroke-width:.8}
+.pl-dim{stroke-opacity:0.15;stroke-width:.8}
+.pl-axis{stroke-opacity:0.11;stroke-dasharray:6 6;stroke-width:.8}
+text{font-family:"IBM Plex Mono",monospace;font-size:15px;letter-spacing:.12em;fill:#e6b083;fill-opacity:0.19}
+</style>
+
+          <path class="pl-wall" d="M180 140H1420V880H180Z"/>
+          <path class="pl-wall" d="M196 156H1404V864H196Z"/>
+          <path class="pl-wall" d="M640 156V560"/>
+          <path class="pl-wall" d="M656 156V560"/>
+          <path class="pl-wall" d="M196 470H640"/>
+          <path class="pl-wall" d="M196 486H640"/>
+          <path class="pl-wall" d="M980 156V864"/>
+          <path class="pl-wall" d="M996 156V864"/>
+          <path class="pl-wall" d="M656 560H980"/>
+          <path class="pl-wall" d="M656 576H980"/>
+          <path class="pl-wall" d="M996 420H1404"/>
+          <path class="pl-wall" d="M996 436H1404"/>
+          <path class="pl-thin" d="M300 140V156M420 140V156M300 148H420"/>
+          <path class="pl-thin" d="M760 140V156M900 140V156M760 148H900"/>
+          <path class="pl-thin" d="M1120 864V880M1300 864V880M1120 872H1300"/>
+          <path class="pl-thin" d="M180 640H196M180 760H196M188 640V760"/>
+          <path class="pl-thin" d="M1404 240H1420M1404 360H1420M1412 240V360"/>
+          <path class="pl-thin" d="M640 600A70 70 0 0 1 570 670"/>
+          <path class="pl-thin" d="M640 600V670"/>
+          <path class="pl-thin" d="M996 500A70 70 0 0 0 1066 570"/>
+          <path class="pl-thin" d="M996 500H1066"/>
+          <path class="pl-thin" d="M420 486A60 60 0 0 0 480 546"/>
+          <path class="pl-thin" d="M420 486V546"/>
+          <path class="pl-thin" d="M1200 436A60 60 0 0 1 1140 496"/>
+          <path class="pl-thin" d="M1200 436V496"/>
+          <path class="pl-thin" d="M1040 600V840"/>
+          <path class="pl-thin" d="M1062 600V840"/>
+          <path class="pl-thin" d="M1084 600V840"/>
+          <path class="pl-thin" d="M1106 600V840"/>
+          <path class="pl-thin" d="M1128 600V840"/>
+          <path class="pl-thin" d="M1150 600V840"/>
+          <path class="pl-thin" d="M1172 600V840"/>
+          <path class="pl-thin" d="M1194 600V840"/>
+          <path class="pl-thin" d="M1216 600V840"/>
+          <path class="pl-thin" d="M1238 600V840"/>
+          <path class="pl-thin" d="M1260 600V840"/>
+          <path class="pl-thin" d="M1282 600V840"/>
+          <path class="pl-thin" d="M1040 720H1306"/>
+          <path class="pl-dim" d="M180 90H1420"/>
+          <path class="pl-dim" d="M180 80V100M640 80V100M980 80V100M1420 80V100"/>
+          <path class="pl-dim" d="M120 140V880"/>
+          <path class="pl-dim" d="M110 140H130M110 470H130M110 880H130"/>
+          <path class="pl-dim" d="M172 98L188 82M632 98L648 82M972 98L988 82M1412 98L1428 82"/>
+          <path class="pl-dim" d="M112 148L128 132M112 478L128 462M112 888L128 872"/>
+          <circle class="pl-thin" cx="180" cy="40" r="16"/><path class="pl-axis" d="M180 56V80"/><text class="pl-txt pl-ax" x="180" y="45" text-anchor="middle">A</text>
+          <circle class="pl-thin" cx="640" cy="40" r="16"/><path class="pl-axis" d="M640 56V80"/><text class="pl-txt pl-ax" x="640" y="45" text-anchor="middle">B</text>
+          <circle class="pl-thin" cx="980" cy="40" r="16"/><path class="pl-axis" d="M980 56V80"/><text class="pl-txt pl-ax" x="980" y="45" text-anchor="middle">C</text>
+          <circle class="pl-thin" cx="1420" cy="40" r="16"/><path class="pl-axis" d="M1420 56V80"/><text class="pl-txt pl-ax" x="1420" y="45" text-anchor="middle">D</text>
+          <circle class="pl-thin" cx="60" cy="140" r="16"/><text class="pl-txt pl-ax" x="60" y="145" text-anchor="middle">1</text>
+          <circle class="pl-thin" cx="60" cy="470" r="16"/><text class="pl-txt pl-ax" x="60" y="475" text-anchor="middle">2</text>
+          <circle class="pl-thin" cx="60" cy="880" r="16"/><text class="pl-txt pl-ax" x="60" y="885" text-anchor="middle">3</text>
+          <text class="pl-txt" x="410" y="320" text-anchor="middle">SALA</text>
+          <text class="pl-txt" x="410" y="700" text-anchor="middle">GARAGEM</text>
+          <text class="pl-txt" x="818" y="380" text-anchor="middle">COZINHA</text>
+          <text class="pl-txt" x="818" y="720" text-anchor="middle">HALL</text>
+          <text class="pl-txt" x="1200" y="300" text-anchor="middle">SUÍTE</text>
+          <text class="pl-txt" x="1180" y="650" text-anchor="middle">ESCADA</text>
+          <text class="pl-txt" x="410" y="82" text-anchor="middle">4,60</text>
+          <text class="pl-txt" x="810" y="82" text-anchor="middle">3,40</text>
+          <text class="pl-txt" x="1200" y="82" text-anchor="middle">4,40</text>
+          <text class="pl-txt" x="100" y="310" text-anchor="middle">3,30</text>
+          <text class="pl-txt" x="100" y="680" text-anchor="middle">4,10</text>
+          
+</svg>

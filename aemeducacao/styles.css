@@ -54,8 +54,9 @@ h4 { font-weight: 500; font-size: 15px; }
 .brand-lg svg { width: 120px; height: 62px; }
 .brand-lg b { font-size: 22px; }
 
-.app-shell { min-height: 100vh; }
-.sidebar { position: fixed; inset: 0 auto 0 0; width: var(--sidebar); display: flex; flex-direction: column; gap: 32px; padding: 28px 20px; background: var(--dark2); border-right: 1px solid var(--line); z-index: 20; }
+.app-shell { position: relative; min-height: 100vh; isolation: isolate; }
+.app-shell::before { content: ""; position: fixed; inset: 0 0 0 var(--sidebar); z-index: -1; pointer-events: none; background: radial-gradient(ellipse at 60% 30%, rgba(196, 131, 79, .07), transparent 60%), url("planta-fundo.svg") center / cover no-repeat, linear-gradient(rgba(230, 176, 131, .06) 1px, transparent 1px), linear-gradient(90deg, rgba(230, 176, 131, .06) 1px, transparent 1px), linear-gradient(rgba(230, 176, 131, .025) 1px, transparent 1px), linear-gradient(90deg, rgba(230, 176, 131, .025) 1px, transparent 1px), var(--dark); background-size: auto, cover, 120px 120px, 120px 120px, 24px 24px, 24px 24px, auto; opacity: .9; }
+.sidebar { position: fixed; inset: 0 auto 0 0; width: var(--sidebar); display: flex; flex-direction: column; gap: 32px; padding: 28px 20px; background: linear-gradient(rgba(230, 176, 131, .035) 1px, transparent 1px) 0 0 / 24px 24px, linear-gradient(90deg, rgba(230, 176, 131, .035) 1px, transparent 1px) 0 0 / 24px 24px, var(--dark2); border-right: 1px solid var(--line); z-index: 20; }
 .sidebar.is-hidden { display: none; }
 .sidebar.is-hidden + .main-stage { margin-left: 0; padding: 0; max-width: none; }
 .nav-stack { display: grid; gap: 4px; }
@@ -259,6 +260,7 @@ h4 { font-weight: 500; font-size: 15px; }
 }
 
 @media (max-width: 820px) {
+  .app-shell::before { inset: 0; }
   .sidebar { position: sticky; top: 0; inset: auto; width: 100%; flex-direction: row; flex-wrap: wrap; align-items: center; gap: 12px 16px; padding: 14px 18px; border-right: 0; border-bottom: 1px solid var(--line); }
   .sidebar > .brand { padding: 0; border-bottom: 0; }
   .sidebar > .brand svg { width: 76px; height: 40px; }
